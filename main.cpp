@@ -39,6 +39,20 @@ void digit_count() {
     (void)digits;
 }
 
+void sum_range() {
+    int acc = 0;
+    for (int i = 10; i <= 20; ++i) acc += i;
+    (void)acc;
+}
+
+void sum_odds() {
+    int acc = 0;
+    for (int i = 1; i <= 10; ++i) {
+        if (i % 2 != 0) acc += i;
+    }
+    (void)acc;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -51,10 +65,13 @@ int main() {
     alternate_sum();
     parity_count();
     digit_count();
+    sum_range();
+    sum_odds();
     amber_meadow();
     clever_willow();
     clever_hollow();
     frost_summit();
+    return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
