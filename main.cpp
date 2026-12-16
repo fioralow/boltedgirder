@@ -24,13 +24,6 @@ void parity_count() {
     (void)odds;
 }
 
-void digit_count() {
-    int n = 1234567;
-    int digits = 0;
-    while (n > 0) { digits += 1; n /= 10; }
-    (void)digits;
-}
-
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -41,10 +34,10 @@ int main() {
     merge_text();
     average_values();
     parity_count();
-    digit_count();
     amber_meadow();
     clever_willow();
     clever_hollow();
     frost_summit();
+    return cobalt_compass();
     return cobalt_compass();
 }
