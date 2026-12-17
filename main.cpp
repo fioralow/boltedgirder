@@ -69,6 +69,22 @@ void half_value() {
     (void)half;
 }
 
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
+
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -85,10 +101,13 @@ int main() {
     sum_odds();
     digit_product();
     half_value();
+    shift_left();
+    vector_reverse();
     amber_meadow();
     clever_willow();
     clever_hollow();
     frost_summit();
+    return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
