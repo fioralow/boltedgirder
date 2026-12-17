@@ -53,6 +53,22 @@ void sum_odds() {
     (void)acc;
 }
 
+void digit_product() {
+    int n = 2345;
+    int product = 1;
+    while (n > 0) {
+        product *= (n % 10);
+        n /= 10;
+    }
+    (void)product;
+}
+
+void half_value() {
+    int x = 85;
+    int half = x / 2;
+    (void)half;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -67,10 +83,13 @@ int main() {
     digit_count();
     sum_range();
     sum_odds();
+    digit_product();
+    half_value();
     amber_meadow();
     clever_willow();
     clever_hollow();
     frost_summit();
+    return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
