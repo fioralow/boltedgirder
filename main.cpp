@@ -85,6 +85,22 @@ void vector_reverse() {
     (void)rev;
 }
 
+void leading_zeros() {
+    unsigned int n = 0b000101u;
+    int zeros = 0;
+    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
+    (void)zeros;
+}
+
+void gcd_triple() {
+    int a = 24, b = 36, c = 60;
+    int g = a;
+    for (int d = g; d >= 1; --d) {
+        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
+    }
+    (void)g;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -103,10 +119,13 @@ int main() {
     half_value();
     shift_left();
     vector_reverse();
+    leading_zeros();
+    gcd_triple();
     amber_meadow();
     clever_willow();
     clever_hollow();
     frost_summit();
+    return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
