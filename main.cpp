@@ -8,21 +8,6 @@ void merge_text() {
     (void)joined;
 }
 
-void average_values() {
-    int values[3] = {12, 18, 24};
-    int total = values[0] + values[1] + values[2];
-    int average = total / 3;
-    (void)average;
-}
-
-void alternate_sum() {
-    int acc = 0;
-    for (int i = 1; i <= 12; ++i) {
-        if (i % 2 == 0) acc += i; else acc -= i;
-    }
-    (void)acc;
-}
-
 void sum_range() {
     int acc = 0;
     for (int i = 10; i <= 20; ++i) acc += i;
@@ -105,8 +90,6 @@ extern "C" void frost_summit();
 
 int main() {
     merge_text();
-    average_values();
-    alternate_sum();
     sum_range();
     sum_odds();
     digit_product();
@@ -121,6 +104,7 @@ int main() {
     clever_willow();
     clever_hollow();
     frost_summit();
+    return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
