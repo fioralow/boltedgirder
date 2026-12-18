@@ -82,6 +82,35 @@ void max_of_two() {
     (void)m;
 }
 
+void accept_binary_multiple_of_three() {
+    std::vector<std::string> inputs = {"0", "11", "110", "1010", "1111", "100100", "1"};
+    int accepted = 0;
+    for (const std::string& bits : inputs) {
+        int state = 0;
+        for (char b : bits) {
+            int bit = b - '0';
+            if (state == 0) state = bit ? 1 : 0;
+            else if (state == 1) state = bit ? 0 : 2;
+            else state = bit ? 2 : 1;
+        }
+        if (state == 0) accepted++;
+    }
+    int result = accepted;
+    (void)result;
+}
+
+void compute_catalan_number() {
+    int n = 15;
+    std::vector<long long> catalan(static_cast<std::size_t>(n) + 1, 0);
+    catalan[0] = 1;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 0; j < i; ++j) {
+            catalan[static_cast<std::size_t>(i)] += catalan[static_cast<std::size_t>(j)] * catalan[static_cast<std::size_t>(i - 1 - j)];
+        }
+    }
+    (void)catalan[static_cast<std::size_t>(n)];
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -100,10 +129,13 @@ int main() {
     gcd_triple();
     midpoint_value();
     max_of_two();
+    accept_binary_multiple_of_three();
+    compute_catalan_number();
     amber_meadow();
     clever_willow();
     clever_hollow();
     frost_summit();
+    return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
     return cobalt_compass();
