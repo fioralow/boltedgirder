@@ -141,6 +141,43 @@ void find_shortest_path_with_wall_break() {
     (void)result;
 }
 
+void merge_overlapping_intervals() {
+    std::vector<std::vector<int>> intervals = {{5, 7}, {1, 3}, {2, 6}, {8, 10}, {15, 18}, {9, 12}};
+    for (std::size_t i = 1; i < intervals.size(); ++i) {
+        std::vector<int> key = intervals[i];
+        std::size_t j = i;
+        while (j > 0 && intervals[j - 1][0] > key[0]) { intervals[j] = intervals[j - 1]; --j; }
+        intervals[j] = key;
+    }
+    std::vector<std::vector<int>> merged;
+    for (const auto& iv : intervals) {
+        if (!merged.empty() && iv[0] <= merged.back()[1]) {
+            if (iv[1] > merged.back()[1]) merged.back()[1] = iv[1];
+        } else {
+            merged.push_back(iv);
+        }
+    }
+    int covered = 0;
+    for (const auto& m : merged) covered += m[1] - m[0];
+    (void)covered;
+    (void)merged.size();
+}
+
+void encode_run_length_bytes() {
+    std::string data = "WWWWWWWWWWWWBWWWWWWWWWWWWBBB";
+    std::string encoded;
+    std::size_t i = 0;
+    while (i < data.size()) {
+        std::size_t run = 1;
+        while (i + run < data.size() && data[i + run] == data[i] && run < 9) ++run;
+        encoded += static_cast<char>('0' + static_cast<int>(run));
+        encoded += data[i];
+        i += run;
+    }
+    int result = static_cast<int>(encoded.size());
+    (void)result;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -163,6 +200,8 @@ int main() {
     compute_catalan_number();
     compute_cross_product_2d();
     find_shortest_path_with_wall_break();
+    merge_overlapping_intervals();
+    encode_run_length_bytes();
     amber_meadow();
     clever_willow();
     clever_hollow();
