@@ -178,6 +178,38 @@ void encode_run_length_bytes() {
     (void)result;
 }
 
+void next_smaller_element_stack() {
+    std::vector<int> arr = {4, 8, 5, 2, 25, 7, 1, 9};
+    std::vector<int> next(arr.size(), -1);
+    std::vector<std::size_t> stack;
+    for (std::size_t i = 0; i < arr.size(); ++i) {
+        while (!stack.empty() && arr[stack.back()] > arr[i]) {
+            next[stack.back()] = arr[i];
+            stack.pop_back();
+        }
+        stack.push_back(i);
+    }
+    int resolved = 0;
+    for (int x : next) if (x != -1) ++resolved;
+    (void)resolved;
+}
+
+void sliding_window_maximum_deque() {
+    std::vector<int> nums = {1, 3, -1, -3, 5, 3, 6, 7};
+    const std::size_t k = 3;
+    std::vector<std::size_t> deque;
+    std::vector<int> maxima;
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        while (!deque.empty() && deque.front() + k <= i) deque.erase(deque.begin());
+        while (!deque.empty() && nums[deque.back()] <= nums[i]) deque.pop_back();
+        deque.push_back(i);
+        if (i + 1 >= k) maxima.push_back(nums[deque.front()]);
+    }
+    int max_sum = 0;
+    for (int m : maxima) max_sum += m;
+    (void)max_sum;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -202,6 +234,8 @@ int main() {
     find_shortest_path_with_wall_break();
     merge_overlapping_intervals();
     encode_run_length_bytes();
+    next_smaller_element_stack();
+    sliding_window_maximum_deque();
     amber_meadow();
     clever_willow();
     clever_hollow();
