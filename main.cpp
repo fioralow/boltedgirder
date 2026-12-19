@@ -210,6 +210,37 @@ void sliding_window_maximum_deque() {
     (void)max_sum;
 }
 
+void check_toeplitz_matrix() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 1, 2, 3}, {9, 5, 1, 2}};
+    bool toeplitz = true;
+    int comparisons = 0;
+    for (std::size_t r = 1; r < m.size(); ++r)
+        for (std::size_t c = 1; c < m[r].size(); ++c) {
+            comparisons++;
+            if (m[r][c] != m[r - 1][c - 1]) toeplitz = false;
+        }
+    int result = toeplitz ? comparisons : -comparisons;
+    (void)result;
+}
+
+void fit_linear_regression_intercept() {
+    double xs[] = {1, 2, 3, 4, 5, 6, 7};
+    double ys[] = {3.1, 4.9, 7.2, 8.8, 11.0, 13.1, 14.9};
+    int n = 7;
+    double mean_x = 0.0, mean_y = 0.0;
+    for (int i = 0; i < n; ++i) { mean_x += xs[i]; mean_y += ys[i]; }
+    mean_x /= n;
+    mean_y /= n;
+    double num = 0.0, den = 0.0;
+    for (int i = 0; i < n; ++i) {
+        num += (xs[i] - mean_x) * (ys[i] - mean_y);
+        den += (xs[i] - mean_x) * (xs[i] - mean_x);
+    }
+    double slope = den != 0.0 ? num / den : 0.0;
+    double intercept = mean_y - slope * mean_x;
+    (void)intercept;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -236,6 +267,8 @@ int main() {
     encode_run_length_bytes();
     next_smaller_element_stack();
     sliding_window_maximum_deque();
+    check_toeplitz_matrix();
+    fit_linear_regression_intercept();
     amber_meadow();
     clever_willow();
     clever_hollow();
