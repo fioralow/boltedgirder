@@ -82,23 +82,6 @@ void max_of_two() {
     (void)m;
 }
 
-void accept_binary_multiple_of_three() {
-    std::vector<std::string> inputs = {"0", "11", "110", "1010", "1111", "100100", "1"};
-    int accepted = 0;
-    for (const std::string& bits : inputs) {
-        int state = 0;
-        for (char b : bits) {
-            int bit = b - '0';
-            if (state == 0) state = bit ? 1 : 0;
-            else if (state == 1) state = bit ? 0 : 2;
-            else state = bit ? 2 : 1;
-        }
-        if (state == 0) accepted++;
-    }
-    int result = accepted;
-    (void)result;
-}
-
 void compute_catalan_number() {
     int n = 15;
     std::vector<long long> catalan(static_cast<std::size_t>(n) + 1, 0);
@@ -285,7 +268,6 @@ int main() {
     gcd_triple();
     midpoint_value();
     max_of_two();
-    accept_binary_multiple_of_three();
     compute_catalan_number();
     compute_cross_product_2d();
     find_shortest_path_with_wall_break();
