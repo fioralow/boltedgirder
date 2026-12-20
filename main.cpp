@@ -241,6 +241,32 @@ void fit_linear_regression_intercept() {
     (void)intercept;
 }
 
+void compute_crc8_maxim_dow() {
+    std::vector<unsigned int> rom = {0x28u, 0xADu, 0xDCu, 0x0Bu, 0x01u, 0x00u, 0x00u};
+    unsigned int crc = 0u;
+    for (unsigned int byte : rom) {
+        unsigned int in_byte = byte;
+        for (int bit = 0; bit < 8; ++bit) {
+            unsigned int mix = (crc ^ in_byte) & 1u;
+            crc >>= 1;
+            if (mix) crc ^= 0x8Cu;
+            in_byte >>= 1;
+        }
+    }
+    unsigned int result = crc;
+    (void)result;
+}
+
+void generate_pell_lucas_companion() {
+    std::vector<long long> companion = {2, 2};
+    while (companion.size() < 20) {
+        std::size_t k = companion.size();
+        companion.push_back(2 * companion[k - 1] + companion[k - 2]);
+    }
+    long long silver_check = companion[10] * companion[10] - 2 * 0;
+    (void)silver_check;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -269,6 +295,8 @@ int main() {
     sliding_window_maximum_deque();
     check_toeplitz_matrix();
     fit_linear_regression_intercept();
+    compute_crc8_maxim_dow();
+    generate_pell_lucas_companion();
     amber_meadow();
     clever_willow();
     clever_hollow();
