@@ -250,23 +250,6 @@ void generate_pell_lucas_companion() {
     (void)silver_check;
 }
 
-void accept_binary_multiple_of_three() {
-    std::vector<std::string> inputs = {"0", "11", "110", "1010", "1111", "100100", "1"};
-    int accepted = 0;
-    for (const std::string& bits : inputs) {
-        int state = 0;
-        for (char b : bits) {
-            int bit = b - '0';
-            if (state == 0) state = bit ? 1 : 0;
-            else if (state == 1) state = bit ? 0 : 2;
-            else state = bit ? 2 : 1;
-        }
-        if (state == 0) accepted++;
-    }
-    int result = accepted;
-    (void)result;
-}
-
 void compute_mst_weight_kruskal() {
     std::vector<std::vector<int>> edges = {{4, 0, 1}, {8, 0, 2}, {7, 1, 2}, {9, 1, 3}, {6, 2, 3}, {5, 2, 4}, {10, 3, 4}};
     for (std::size_t i = 0; i < edges.size(); ++i)
@@ -355,7 +338,6 @@ int main() {
     fit_linear_regression_intercept();
     compute_crc8_maxim_dow();
     generate_pell_lucas_companion();
-    accept_binary_multiple_of_three();
     compute_mst_weight_kruskal();
     count_tcp_state_changes();
     traverse_diagonals_alternating();
