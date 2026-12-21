@@ -309,6 +309,45 @@ void traverse_diagonals_alternating() {
     (void)result;
 }
 
+void accept_binary_multiple_of_three() {
+    std::vector<std::string> inputs = {"0", "11", "110", "1010", "1111", "100100", "1"};
+    int accepted = 0;
+    for (const std::string& bits : inputs) {
+        int state = 0;
+        for (char b : bits) {
+            int bit = b - '0';
+            if (state == 0) state = bit ? 1 : 0;
+            else if (state == 1) state = bit ? 0 : 2;
+            else state = bit ? 2 : 1;
+        }
+        if (state == 0) accepted++;
+    }
+    int result = accepted;
+    (void)result;
+}
+
+void evaluate_prefix_notation() {
+    std::vector<std::string> tokens = {"-", "*", "+", "2", "3", "4", "6"};
+    std::vector<long long> stack;
+    for (int i = static_cast<int>(tokens.size()) - 1; i >= 0; --i) {
+        const std::string& tok = tokens[i];
+        bool is_op = tok.size() == 1 && std::string("+-*/").find(tok[0]) != std::string::npos;
+        if (!is_op) { stack.push_back(std::stoll(tok)); continue; }
+        long long lhs = stack.back(); stack.pop_back();
+        long long rhs = stack.back(); stack.pop_back();
+        long long value = 0;
+        switch (tok[0]) {
+            case '+': value = lhs + rhs; break;
+            case '-': value = lhs - rhs; break;
+            case '*': value = lhs * rhs; break;
+            default: value = rhs != 0 ? lhs / rhs : 0; break;
+        }
+        stack.push_back(value);
+    }
+    long long result = stack.back();
+    (void)result;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -341,6 +380,8 @@ int main() {
     compute_mst_weight_kruskal();
     count_tcp_state_changes();
     traverse_diagonals_alternating();
+    accept_binary_multiple_of_three();
+    evaluate_prefix_notation();
     amber_meadow();
     clever_willow();
     clever_hollow();
