@@ -292,23 +292,6 @@ void count_tcp_state_changes() {
     (void)result;
 }
 
-void traverse_diagonals_alternating() {
-    std::vector<std::vector<int>> mat = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
-    int rows = static_cast<int>(mat.size()), cols = static_cast<int>(mat[0].size());
-    std::vector<int> order;
-    for (int d = 0; d < rows + cols - 1; ++d) {
-        std::vector<int> diagonal;
-        int r = d < cols ? 0 : d - cols + 1;
-        int c = d < cols ? d : cols - 1;
-        while (r < rows && c >= 0) { diagonal.push_back(mat[r][c]); r++; c--; }
-        if (d % 2 == 0) for (auto it = diagonal.rbegin(); it != diagonal.rend(); ++it) order.push_back(*it);
-        else for (int v : diagonal) order.push_back(v);
-    }
-    int result = 0;
-    for (int v : order) result = (result * 10 + v) % 100000000;
-    (void)result;
-}
-
 void compute_euclidean_vector_distance() {
     std::vector<double> p = {1.0, 2.0, 3.0};
     std::vector<double> q = {4.0, 6.0, 3.5};
@@ -351,7 +334,6 @@ int main() {
     generate_pell_lucas_companion();
     compute_mst_weight_kruskal();
     count_tcp_state_changes();
-    traverse_diagonals_alternating();
     compute_euclidean_vector_distance();
     amber_meadow();
     clever_willow();
