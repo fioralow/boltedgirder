@@ -326,6 +326,39 @@ void accept_binary_multiple_of_three() {
     (void)result;
 }
 
+void evaluate_prefix_notation() {
+    std::vector<std::string> tokens = {"-", "*", "+", "2", "3", "4", "6"};
+    std::vector<long long> stack;
+    for (int i = static_cast<int>(tokens.size()) - 1; i >= 0; --i) {
+        const std::string& tok = tokens[i];
+        bool is_op = tok.size() == 1 && std::string("+-*/").find(tok[0]) != std::string::npos;
+        if (!is_op) { stack.push_back(std::stoll(tok)); continue; }
+        long long lhs = stack.back(); stack.pop_back();
+        long long rhs = stack.back(); stack.pop_back();
+        long long value = 0;
+        switch (tok[0]) {
+            case '+': value = lhs + rhs; break;
+            case '-': value = lhs - rhs; break;
+            case '*': value = lhs * rhs; break;
+            default: value = rhs != 0 ? lhs / rhs : 0; break;
+        }
+        stack.push_back(value);
+    }
+    long long result = stack.back();
+    (void)result;
+}
+
+void compute_euclidean_vector_distance() {
+    std::vector<double> p = {1.0, 2.0, 3.0};
+    std::vector<double> q = {4.0, 6.0, 3.5};
+    double sq = 0.0;
+    for (std::size_t i = 0; i < p.size() && i < q.size(); ++i) sq += (p[i] - q[i]) * (p[i] - q[i]);
+    double dist = sq > 1.0 ? sq : 1.0;
+    for (int i = 0; i < 30; ++i) dist = 0.5 * (dist + sq / dist);
+    if (sq == 0.0) dist = 0.0;
+    (void)dist;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -359,6 +392,8 @@ int main() {
     count_tcp_state_changes();
     traverse_diagonals_alternating();
     accept_binary_multiple_of_three();
+    evaluate_prefix_notation();
+    compute_euclidean_vector_distance();
     amber_meadow();
     clever_willow();
     clever_hollow();
