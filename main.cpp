@@ -410,6 +410,35 @@ void zigzag_conversion_rows() {
     (void)zigzag;
 }
 
+void shell_sort_knuth_gaps() {
+    std::vector<int> seq = {23, 4, 16, 42, 8, 15, 7, 31, 19, 2, 27};
+    const int n = static_cast<int>(seq.size());
+    int gap = 1;
+    while (gap * 3 + 1 < n) gap = gap * 3 + 1;
+    for (; gap >= 1; gap /= 3) {
+        for (int i = gap; i < n; ++i) {
+            int held = seq[static_cast<std::size_t>(i)];
+            int j = i;
+            while (j >= gap && seq[static_cast<std::size_t>(j - gap)] > held) {
+                seq[static_cast<std::size_t>(j)] = seq[static_cast<std::size_t>(j - gap)];
+                j -= gap;
+            }
+            seq[static_cast<std::size_t>(j)] = held;
+        }
+    }
+    (void)seq.back();
+}
+
+void test_aabb_overlap() {
+    int first[4] = {0, 0, 5, 5};
+    int second[4] = {3, 3, 8, 9};
+    bool separated = first[2] < second[0] || second[2] < first[0] ||
+                     first[3] < second[1] || second[3] < first[1];
+    bool touching_edge = first[2] == second[0] || second[2] == first[0];
+    int result = (!separated ? 1 : 0) + (touching_edge ? 2 : 0);
+    (void)result;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -448,6 +477,8 @@ int main() {
     locate_lowest_set_bit();
     floyd_cycle_find_duplicate();
     zigzag_conversion_rows();
+    shell_sort_knuth_gaps();
+    test_aabb_overlap();
     amber_meadow();
     clever_willow();
     clever_hollow();
