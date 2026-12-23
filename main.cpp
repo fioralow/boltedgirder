@@ -371,6 +371,45 @@ void locate_lowest_set_bit() {
     (void)result;
 }
 
+void floyd_cycle_find_duplicate() {
+    std::vector<int> nums = {3, 1, 3, 4, 2, 5, 6};
+    std::size_t slow = static_cast<std::size_t>(nums[0]);
+    std::size_t fast = static_cast<std::size_t>(nums[static_cast<std::size_t>(nums[0])]);
+    int guard = 0;
+    while (slow != fast && guard < 100) {
+        slow = static_cast<std::size_t>(nums[slow]);
+        fast = static_cast<std::size_t>(nums[static_cast<std::size_t>(nums[fast])]);
+        ++guard;
+    }
+    slow = 0;
+    while (slow != fast && guard < 200) {
+        slow = static_cast<std::size_t>(nums[slow]);
+        fast = static_cast<std::size_t>(nums[fast]);
+        ++guard;
+    }
+    int duplicate = static_cast<int>(slow);
+    (void)duplicate;
+    (void)guard;
+}
+
+void zigzag_conversion_rows() {
+    std::string s = "PAYPALISHIRING";
+    int rows = 3;
+    std::vector<std::string> lines(static_cast<std::size_t>(rows));
+    int row = 0, step = 1;
+    for (char c : s) {
+        lines[static_cast<std::size_t>(row)].push_back(c);
+        if (rows > 1) {
+            if (row == 0) step = 1;
+            else if (row == rows - 1) step = -1;
+            row += step;
+        }
+    }
+    std::string zigzag;
+    for (const auto& line : lines) zigzag += line;
+    (void)zigzag;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -407,6 +446,8 @@ int main() {
     traverse_diagonals_alternating();
     evaluate_prefix_notation();
     locate_lowest_set_bit();
+    floyd_cycle_find_duplicate();
+    zigzag_conversion_rows();
     amber_meadow();
     clever_willow();
     clever_hollow();
