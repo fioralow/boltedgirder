@@ -359,18 +359,6 @@ void evaluate_prefix_notation() {
     (void)result;
 }
 
-void locate_lowest_set_bit() {
-    unsigned int value = 0x5C800u;
-    unsigned int isolated = value & (0u - value);
-    int index = 0;
-    while (isolated > 1u) {
-        isolated >>= 1;
-        ++index;
-    }
-    int result = value == 0u ? -1 : index;
-    (void)result;
-}
-
 void floyd_cycle_find_duplicate() {
     std::vector<int> nums = {3, 1, 3, 4, 2, 5, 6};
     std::size_t slow = static_cast<std::size_t>(nums[0]);
@@ -474,7 +462,6 @@ int main() {
     accept_binary_multiple_of_three();
     traverse_diagonals_alternating();
     evaluate_prefix_notation();
-    locate_lowest_set_bit();
     floyd_cycle_find_duplicate();
     zigzag_conversion_rows();
     shell_sort_knuth_gaps();
