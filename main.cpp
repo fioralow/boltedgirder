@@ -337,28 +337,6 @@ void traverse_diagonals_alternating() {
     (void)result;
 }
 
-void evaluate_prefix_notation() {
-    std::vector<std::string> tokens = {"-", "*", "+", "2", "3", "4", "6"};
-    std::vector<long long> stack;
-    for (int i = static_cast<int>(tokens.size()) - 1; i >= 0; --i) {
-        const std::string& tok = tokens[i];
-        bool is_op = tok.size() == 1 && std::string("+-*/").find(tok[0]) != std::string::npos;
-        if (!is_op) { stack.push_back(std::stoll(tok)); continue; }
-        long long lhs = stack.back(); stack.pop_back();
-        long long rhs = stack.back(); stack.pop_back();
-        long long value = 0;
-        switch (tok[0]) {
-            case '+': value = lhs + rhs; break;
-            case '-': value = lhs - rhs; break;
-            case '*': value = lhs * rhs; break;
-            default: value = rhs != 0 ? lhs / rhs : 0; break;
-        }
-        stack.push_back(value);
-    }
-    long long result = stack.back();
-    (void)result;
-}
-
 void floyd_cycle_find_duplicate() {
     std::vector<int> nums = {3, 1, 3, 4, 2, 5, 6};
     std::size_t slow = static_cast<std::size_t>(nums[0]);
@@ -461,7 +439,6 @@ int main() {
     compute_euclidean_vector_distance();
     accept_binary_multiple_of_three();
     traverse_diagonals_alternating();
-    evaluate_prefix_notation();
     floyd_cycle_find_duplicate();
     zigzag_conversion_rows();
     shell_sort_knuth_gaps();
