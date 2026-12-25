@@ -405,6 +405,40 @@ void test_aabb_overlap() {
     (void)result;
 }
 
+void evaluate_prefix_notation() {
+    std::vector<std::string> tokens = {"-", "*", "+", "2", "3", "4", "6"};
+    std::vector<long long> stack;
+    for (int i = static_cast<int>(tokens.size()) - 1; i >= 0; --i) {
+        const std::string& tok = tokens[i];
+        bool is_op = tok.size() == 1 && std::string("+-*/").find(tok[0]) != std::string::npos;
+        if (!is_op) { stack.push_back(std::stoll(tok)); continue; }
+        long long lhs = stack.back(); stack.pop_back();
+        long long rhs = stack.back(); stack.pop_back();
+        long long value = 0;
+        switch (tok[0]) {
+            case '+': value = lhs + rhs; break;
+            case '-': value = lhs - rhs; break;
+            case '*': value = lhs * rhs; break;
+            default: value = rhs != 0 ? lhs / rhs : 0; break;
+        }
+        stack.push_back(value);
+    }
+    long long result = stack.back();
+    (void)result;
+}
+
+void locate_lowest_set_bit() {
+    unsigned int value = 0x5C800u;
+    unsigned int isolated = value & (0u - value);
+    int index = 0;
+    while (isolated > 1u) {
+        isolated >>= 1;
+        ++index;
+    }
+    int result = value == 0u ? -1 : index;
+    (void)result;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -443,6 +477,8 @@ int main() {
     zigzag_conversion_rows();
     shell_sort_knuth_gaps();
     test_aabb_overlap();
+    evaluate_prefix_notation();
+    locate_lowest_set_bit();
     amber_meadow();
     clever_willow();
     clever_hollow();
