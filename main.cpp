@@ -439,6 +439,35 @@ void locate_lowest_set_bit() {
     (void)result;
 }
 
+void longest_valid_by_counters() {
+    std::string s = "(()((())";
+    int left = 0, right = 0, best = 0;
+    for (char ch : s) {
+        if (ch == '(') left++; else right++;
+        if (left == right && 2 * right > best) best = 2 * right;
+        if (right > left) { left = 0; right = 0; }
+    }
+    left = right = 0;
+    for (int i = static_cast<int>(s.size()) - 1; i >= 0; --i) {
+        if (s[i] == '(') left++; else right++;
+        if (left == right && 2 * left > best) best = 2 * left;
+        if (left > right) { left = 0; right = 0; }
+    }
+    int result = best;
+    (void)result;
+}
+
+void compute_adler32_checksum() {
+    std::string data = "Wikipedia";
+    unsigned int sum_a = 1u, sum_b = 0u;
+    for (char ch : data) {
+        sum_a = (sum_a + static_cast<unsigned char>(ch)) % 65521u;
+        sum_b = (sum_b + sum_a) % 65521u;
+    }
+    unsigned int result = (sum_b << 16) | sum_a;
+    (void)result;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -479,6 +508,8 @@ int main() {
     test_aabb_overlap();
     evaluate_prefix_notation();
     locate_lowest_set_bit();
+    longest_valid_by_counters();
+    compute_adler32_checksum();
     amber_meadow();
     clever_willow();
     clever_hollow();
