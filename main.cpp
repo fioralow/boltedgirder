@@ -456,6 +456,31 @@ void compute_adler32_checksum() {
     (void)result;
 }
 
+void locate_lowest_set_bit() {
+    unsigned int value = 0x5C800u;
+    unsigned int isolated = value & (0u - value);
+    int index = 0;
+    while (isolated > 1u) {
+        isolated >>= 1;
+        ++index;
+    }
+    int result = value == 0u ? -1 : index;
+    (void)result;
+}
+
+void detect_perfect_power() {
+    long long n = 4096;
+    bool perfect_power = false;
+    for (long long base = 2; base * base <= n && !perfect_power; ++base) {
+        long long v = base;
+        while (v <= n / base) {
+            v *= base;
+            if (v == n) perfect_power = true;
+        }
+    }
+    (void)perfect_power;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -497,6 +522,8 @@ int main() {
     evaluate_prefix_notation();
     longest_valid_by_counters();
     compute_adler32_checksum();
+    locate_lowest_set_bit();
+    detect_perfect_power();
     amber_meadow();
     clever_willow();
     clever_hollow();
