@@ -427,18 +427,6 @@ void evaluate_prefix_notation() {
     (void)result;
 }
 
-void locate_lowest_set_bit() {
-    unsigned int value = 0x5C800u;
-    unsigned int isolated = value & (0u - value);
-    int index = 0;
-    while (isolated > 1u) {
-        isolated >>= 1;
-        ++index;
-    }
-    int result = value == 0u ? -1 : index;
-    (void)result;
-}
-
 void longest_valid_by_counters() {
     std::string s = "(()((())";
     int left = 0, right = 0, best = 0;
@@ -507,7 +495,6 @@ int main() {
     shell_sort_knuth_gaps();
     test_aabb_overlap();
     evaluate_prefix_notation();
-    locate_lowest_set_bit();
     longest_valid_by_counters();
     compute_adler32_checksum();
     amber_meadow();
