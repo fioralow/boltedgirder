@@ -497,6 +497,34 @@ void count_palindromic_substrings() {
     (void)count;
 }
 
+void convert_integer_to_roman() {
+    int n = 2026;
+    const int values[13] = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+    const std::string glyphs[13] = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+    std::string roman;
+    for (int i = 0; i < 13; ++i) {
+        while (n >= values[i]) {
+            roman += glyphs[i];
+            n -= values[i];
+        }
+    }
+    (void)roman;
+}
+
+void popcount_by_byte_chunks() {
+    unsigned int word = 0x7E3C91D5u;
+    int counts[4] = {0, 0, 0, 0};
+    for (int byte = 0; byte < 4; ++byte) {
+        unsigned int chunk = (word >> (8 * byte)) & 0xFFu;
+        for (int bit = 0; bit < 8; ++bit) {
+            counts[byte] += static_cast<int>((chunk >> bit) & 1u);
+        }
+    }
+    int weighted = counts[0] + 2 * counts[1] + 3 * counts[2] + 4 * counts[3];
+    int result = weighted;
+    (void)result;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -541,6 +569,8 @@ int main() {
     detect_perfect_power();
     locate_lowest_set_bit();
     count_palindromic_substrings();
+    convert_integer_to_roman();
+    popcount_by_byte_chunks();
     amber_meadow();
     clever_willow();
     clever_hollow();
