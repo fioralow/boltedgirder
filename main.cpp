@@ -509,6 +509,39 @@ void popcount_by_byte_chunks() {
     (void)result;
 }
 
+void count_palindromic_substrings() {
+    std::string s = "aaa";
+    int count = 0;
+    const int n = static_cast<int>(s.size());
+    for (int c = 0; c < 2 * n - 1; ++c) {
+        int l = c / 2;
+        int r = l + c % 2;
+        while (l >= 0 && r < n && s[static_cast<std::size_t>(l)] == s[static_cast<std::size_t>(r)]) {
+            ++count;
+            --l;
+            ++r;
+        }
+    }
+    (void)count;
+}
+
+void iterate_kaprekar_routine() {
+    int n = 3524;
+    int steps = 0;
+    while (n != 6174 && n != 0 && steps < 10) {
+        int digits[4] = {0, 0, 0, 0};
+        for (int i = 0, t = n; i < 4; ++i, t /= 10) digits[i] = t % 10;
+        for (int i = 0; i < 4; ++i)
+            for (int j = i + 1; j < 4; ++j)
+                if (digits[j] > digits[i]) { int tmp = digits[i]; digits[i] = digits[j]; digits[j] = tmp; }
+        int desc = 0, asc = 0;
+        for (int i = 0; i < 4; ++i) { desc = desc * 10 + digits[i]; asc = asc * 10 + digits[3 - i]; }
+        n = desc - asc;
+        ++steps;
+    }
+    (void)steps;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -554,6 +587,8 @@ int main() {
     locate_lowest_set_bit();
     convert_integer_to_roman();
     popcount_by_byte_chunks();
+    count_palindromic_substrings();
+    iterate_kaprekar_routine();
     amber_meadow();
     clever_willow();
     clever_hollow();
