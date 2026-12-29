@@ -481,22 +481,6 @@ void locate_lowest_set_bit() {
     (void)result;
 }
 
-void count_palindromic_substrings() {
-    std::string s = "aaa";
-    int count = 0;
-    const int n = static_cast<int>(s.size());
-    for (int c = 0; c < 2 * n - 1; ++c) {
-        int l = c / 2;
-        int r = l + c % 2;
-        while (l >= 0 && r < n && s[static_cast<std::size_t>(l)] == s[static_cast<std::size_t>(r)]) {
-            ++count;
-            --l;
-            ++r;
-        }
-    }
-    (void)count;
-}
-
 void convert_integer_to_roman() {
     int n = 2026;
     const int values[13] = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
@@ -568,7 +552,6 @@ int main() {
     compute_adler32_checksum();
     detect_perfect_power();
     locate_lowest_set_bit();
-    count_palindromic_substrings();
     convert_integer_to_roman();
     popcount_by_byte_chunks();
     amber_meadow();
