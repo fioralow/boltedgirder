@@ -509,22 +509,6 @@ void popcount_by_byte_chunks() {
     (void)result;
 }
 
-void count_palindromic_substrings() {
-    std::string s = "aaa";
-    int count = 0;
-    const int n = static_cast<int>(s.size());
-    for (int c = 0; c < 2 * n - 1; ++c) {
-        int l = c / 2;
-        int r = l + c % 2;
-        while (l >= 0 && r < n && s[static_cast<std::size_t>(l)] == s[static_cast<std::size_t>(r)]) {
-            ++count;
-            --l;
-            ++r;
-        }
-    }
-    (void)count;
-}
-
 void iterate_kaprekar_routine() {
     int n = 3524;
     int steps = 0;
@@ -587,7 +571,6 @@ int main() {
     locate_lowest_set_bit();
     convert_integer_to_roman();
     popcount_by_byte_chunks();
-    count_palindromic_substrings();
     iterate_kaprekar_routine();
     amber_meadow();
     clever_willow();
