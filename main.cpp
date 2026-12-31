@@ -553,6 +553,30 @@ void count_quadratic_congruence_solutions() {
     (void)solutions;
 }
 
+void detect_kaprekar_number() {
+    long long n = 297;
+    long long square = n * n;
+    long long split = 1;
+    for (long long t = n; t > 0; t /= 10) split *= 10;
+    long long left = square / split;
+    long long right = square % split;
+    bool kaprekar = right > 0 && left + right == n;
+    (void)kaprekar;
+}
+
+void compute_harmonic_mean() {
+    double speeds[5] = {40.0, 60.0, 50.0, 30.0, 75.0};
+    double reciprocal_sum = 0.0;
+    int used = 0;
+    for (double s : speeds) {
+        if (s == 0.0) continue;
+        reciprocal_sum += 1.0 / s;
+        ++used;
+    }
+    double harmonic = used > 0 && reciprocal_sum != 0.0 ? used / reciprocal_sum : 0.0;
+    (void)harmonic;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -601,6 +625,8 @@ int main() {
     locate_lowest_set_bit();
     count_palindromic_substrings();
     count_quadratic_congruence_solutions();
+    detect_kaprekar_number();
+    compute_harmonic_mean();
     amber_meadow();
     clever_willow();
     clever_hollow();
