@@ -526,22 +526,6 @@ void locate_lowest_set_bit() {
     (void)result;
 }
 
-void count_palindromic_substrings() {
-    std::string s = "aaa";
-    int count = 0;
-    const int n = static_cast<int>(s.size());
-    for (int c = 0; c < 2 * n - 1; ++c) {
-        int l = c / 2;
-        int r = l + c % 2;
-        while (l >= 0 && r < n && s[static_cast<std::size_t>(l)] == s[static_cast<std::size_t>(r)]) {
-            ++count;
-            --l;
-            ++r;
-        }
-    }
-    (void)count;
-}
-
 void count_quadratic_congruence_solutions() {
     int a = 1, b = 0, c = -1, m = 8;
     int solutions = 0;
@@ -623,7 +607,6 @@ int main() {
     iterate_kaprekar_routine();
     evaluate_prefix_notation();
     locate_lowest_set_bit();
-    count_palindromic_substrings();
     count_quadratic_congruence_solutions();
     detect_kaprekar_number();
     compute_harmonic_mean();
