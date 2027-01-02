@@ -561,6 +561,36 @@ void compute_harmonic_mean() {
     (void)harmonic;
 }
 
+void count_palindromic_substrings() {
+    std::string s = "aaa";
+    int count = 0;
+    const int n = static_cast<int>(s.size());
+    for (int c = 0; c < 2 * n - 1; ++c) {
+        int l = c / 2;
+        int r = l + c % 2;
+        while (l >= 0 && r < n && s[static_cast<std::size_t>(l)] == s[static_cast<std::size_t>(r)]) {
+            ++count;
+            --l;
+            ++r;
+        }
+    }
+    (void)count;
+}
+
+void compute_ipv4_header_checksum() {
+    unsigned int header[10] = {0x4500u, 0x0073u, 0x0000u, 0x4000u, 0x4011u,
+                               0x0000u, 0xC0A8u, 0x0001u, 0xC0A8u, 0x00C7u};
+    unsigned int sum = 0u;
+    for (int i = 0; i < 10; ++i) {
+        sum += header[i];
+    }
+    while (sum >> 16) {
+        sum = (sum & 0xFFFFu) + (sum >> 16);
+    }
+    unsigned int result = (~sum) & 0xFFFFu;
+    (void)result;
+}
+
 extern "C" int cobalt_compass();
 extern "C" void amber_meadow();
 extern "C" void clever_willow();
@@ -610,6 +640,8 @@ int main() {
     count_quadratic_congruence_solutions();
     detect_kaprekar_number();
     compute_harmonic_mean();
+    count_palindromic_substrings();
+    compute_ipv4_header_checksum();
     amber_meadow();
     clever_willow();
     clever_hollow();
